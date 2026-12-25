@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f"><title>Fiches Maths</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header class="haut"><div class="logo">📐</div><div class="titre"><b>Fiches Maths</b><br><small>De la 6e à la terminale</small></div><button class="badge" id="credits" data-aller="compte">Non connecté</button></header>
+<main>
+<section class="tab actif" id="tab-accueil">
+ <div class="carte hero"><h2>Bonjour 👋</h2><p>Préparez vos fiches pédagogiques, vos épreuves et leurs grilles de correction, selon le programme officiel.</p></div>
+ <div class="grille">
+  <button class="rub" data-aller="fiche"><i>📝</i><b>Fiche pédagogique</b><span>Séquences, consignes, export Word et PDF</span></button>
+  <button class="rub" data-aller="epreuve"><i>📋</i><b>Épreuve</b><span>Contexte, tâche et problèmes</span></button>
+  <button class="rub" data-aller="epreuve" data-apres="e-vC"><i>✅</i><b>Corrigé et grille</b><span>Critères CA, CM, CO et perfectionnement</span></button>
+  <button class="rub" data-aller="compte"><i>👤</i><b>Compte et forfait</b><span>Crédits IA, paiement, sauvegarde</span></button>
+ </div>
+ <div class="carte"><h2>📚 Programme officiel</h2><p class="sous">Choisissez une classe et une situation d’apprentissage, puis utilisez-les pour une fiche ou une épreuve.</p>
+  <div class="ligne"><select id="a-cl"></select><select id="a-sa"></select></div><div class="det" id="a-det"></div>
+  <button class="btn" id="a-fiche">📝 Utiliser pour une fiche</button><button class="btn sec" id="a-epreuve">📋 Utiliser pour une épreuve</button></div>
+ <div class="carte"><h2>Comment ça marche ?</h2><ol class="pas"><li>Créez votre compte dans l’onglet Compte : 3 essais IA gratuits.</li><li>Choisissez la classe et la situation d’apprentissage.</li><li>Laissez l’IA proposer, puis relisez et corrigez.</li><li>Exportez en Word ou en PDF.</li></ol>
+  <button class="btn sec" id="a-install" hidden>📲 Installer l’application</button></div>
+</section>
+
+<section class="tab" id="tab-fiche">
+ <div class="saisie"><h2>📝 Fiche pédagogique</h2><p class="sous">Remplissez l’en-tête, ajoutez vos activités, puis complétez avec l’IA.</p>
+  <div id="f-champs"></div>
+  <fieldset><legend>Mes activités</legend><label>Collez vos activités (une ligne « Consigne … » avant chacune)</label><textarea id="f-colle" rows="5"></textarea><button class="btn sec" id="f-decoupe">Ajouter à la fiche</button></fieldset>
+  <div id="f-consignes"></div><button class="btn sec" id="f-plus">+ Consigne vide</button>
+  <div class="barre"><button class="btn ia" id="f-gen">✨ Compléter avec l’IA</button></div><p class="info" id="f-info"></p></div>
+ <h3 class="ap-titre">Aperçu</h3><div class="apercu" id="f-apercu"></div>
+ <div class="barre"><button class="btn" id="f-word">⬇ Word</button><button class="btn" id="f-pdf">🖨 PDF / Imprimer</button><button class="btn sec" id="f-vider">Nouvelle fiche</button></div>
+</section>
+
+<section class="tab" id="tab-epreuve">
+ <div class="saisie"><h2>📋 Épreuve, corrigé et grille</h2><p class="sous">L’IA propose l’épreuve, puis rédige le corrigé et la grille par critères. Relisez tout.</p>
+  <div class="barre"><button class="btn ia" id="e-creer">✨ Proposer l’épreuve</button><button class="btn ia" id="e-corriger">✨ Rédiger corrigé et grille</button><label class="btn sec" for="e-importer">📷 Importer une épreuve (photo)</label><input type="file" id="e-importer" accept="image/*" multiple hidden></div><p class="info" id="e-info"></p>
+  <div id="e-champs"></div><div id="e-pbs"></div><button class="btn sec" id="e-plus">+ Problème</button></div>
+ <p id="e-alerte"></p>
+ <div class="seg ap-titre"><button class="btn on" id="e-vE">Épreuve</button><button class="btn" id="e-vC">Corrigé et grille</button></div>
+ <div class="apercu" id="e-apercu"></div>
+ <div class="barre"><button class="btn" id="e-word">⬇ Word</button><button class="btn" id="e-pdf">🖨 PDF / Imprimer</button><button class="btn sec" id="e-vider">Nouvelle épreuve</button></div>
+</section>
+
+<section class="tab" id="tab-compte">
+ <div class="saisie"><h2>👤 Compte et forfait</h2>
+ <div class="carte"><h3>Connexion / inscription</h3><label>Numéro de téléphone</label><input id="c-tel" type="tel" autocomplete="tel" placeholder="Ex. 01 97 00 01 01"><label>Mot de passe (6 caractères min.)</label><input id="c-mdp" type="password" autocomplete="current-password">
+  <button class="btn" id="c-co">Connexion / Inscription</button><button class="btn sec" id="c-sortir">Se déconnecter</button>
+  <div id="c-sms" hidden><label>Code reçu par SMS</label><input id="c-smscode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 chiffres"><button class="btn ia" id="c-verifier">Valider le code et créer mon compte</button></div>
+  <p class="secours" id="c-secours"></p></div>
+ <div class="carte"><h3>Mon forfait</h3><p id="c-statut">Non connecté</p><p class="sous">1 000 F pour 30 jours et 15 générations IA. Paiement par Mobile Money.</p><button class="btn or" id="c-pay">💳 Payer 1000 F (30 jours)</button></div>
+ <div class="carte"><h3>Ma bibliothèque</h3><p class="sous">Jusqu’à 30 documents, retrouvés sur tous vos appareils.</p>
+  <label>Titre du document</label><input id="c-titre" placeholder="Ex. Devoir 2 – 4ème – Triangles">
+  <button class="btn" id="c-sv-fiche">💾 Enregistrer la fiche en cours</button><button class="btn" id="c-sv-epreuve">💾 Enregistrer l’épreuve en cours</button>
+  <div id="c-liste" class="liste"></div></div>
+ <details><summary>Mot de passe oublié ?</summary><button class="btn sec" id="c-envoisms">📱 Recevoir un code par SMS</button><label>Code de secours (XXXX-XXXX) ou code reçu par SMS</label><input id="c-code" placeholder="XXXX-XXXX ou 6 chiffres"><label>Nouveau mot de passe</label><input id="c-mdp2" type="password" autocomplete="new-password">
+  <button class="btn" id="c-reinit">Réinitialiser le mot de passe</button><button class="btn sec" id="c-nc">Nouveau code de secours</button></details>
+ <p class="info" id="c-info"></p></div>
+</section>
+</main>
+<nav class="bas"><button class="actif" data-aller="accueil"><span>🏠</span>Accueil</button><button data-aller="fiche"><span>📝</span>Fiche</button><button data-aller="epreuve"><span>📋</span>Épreuve</button><button data-aller="compte"><span>👤</span>Compte</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="outils.js"></script><script src="figures.js"></script><script src="programme.js"></script><script src="nav.js"></script><script src="compte.js"></script><script src="app.js"></script><script src="epreuve.js"></script>
+</body></html>
